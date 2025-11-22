@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Usuario Zoom - UT Altamira</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+        body { font-family: 'Roboto', sans-serif; }
+        .zoom-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.9em;
+            margin: 0 2px;
+        }
+        .btn-blue { background-color: #0E71EB; color: white; }
+        .btn-gray { background-color: #39394d; color: white; }
+        .btn-red { background-color: #E02828; color: white; }
+        
+        .step-card {
+            border-left: 4px solid #004b87;
+            background-color: #f8fafc;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .sidebar-link.active {
+            background-color: #004b87;
+            color: white;
+            border-right: 4px solid #fbbf24;
+        }
+
+        /* Placeholder for screenshots */
+        .img-placeholder {
+            background-color: #e2e8f0;
+            border: 2px dashed #94a3b8;
+            color: #64748b;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        
+        @media print {
+            .sidebar { display: none; }
+            .main-content { width: 100%; margin: 0; }
+            .section-content { display: block !important; page-break-before: always; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 h-screen flex flex-col md:flex-row overflow-hidden">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar w-full md:w-72 bg-white shadow-lg flex flex-col z-20 overflow-y-auto h-full">
+        <div class="p-6 border-b border-gray-200 bg-gray-50">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="text-3xl text-blue-800"><i class="fas fa-video"></i></div>
+                <div>
+                    <h1 class="font-bold text-gray-800 leading-tight">Manual de Usuario</h1>
+                    <p class="text-sm text-blue-600 font-semibold">Zoom Meetings</p>
+                </div>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">Universidad Tecnológica de Altamira</p>
+        </div>
+
+        <nav class="flex-1 p-4 space-y-1">
+            <button onclick="showSection('portada')" class="sidebar-link active w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-blue-50 transition-colors flex items-center gap-3">
+                <i class="fas fa-home w-5"></i> Portada e Información
+            </button>
+            <button onclick="showSection('intro')" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-blue-50 transition-colors flex items-center gap-3">
+                <i class="fas fa-info-circle w-5"></i> a. Introducción
+            </button>
+            <button onclick="showSection('instalacion')" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-blue-50 transition-colors flex items-center gap-3">
+                <i class="fas fa-download w-5"></i> b. Instalación y Configuración
+            </button>
+            <button onclick="showSection('reuniones')" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-blue-50 transition-colors flex items-center gap-3">
+                <i class="fas fa-calendar-plus w-5"></i> c. Creación de Reuniones
+            </button>
+            <button onclick="showSection('av')" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-blue-50 transition-colors flex items-center gap-3">
+                <i class="fas fa-microphone w-5"></i> d. Audio y Video
+            </button>
+            <button onclick="showSection('grabar')" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-blue-50 transition-colors flex items-center gap-3">
+                <i class="fas fa-record-vinyl w-5"></i> e. Grabar Reuniones
+            </button>
+            <button onclick="showSection('pantalla')" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-blue-50 transition-colors flex items-center gap-3">
+                <i class="fas fa-desktop w-5"></i> f. Compartir Pantalla
+            </button>
+            <button onclick="showSection('chat')" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-blue-50 transition-colors flex items-center gap-3">
+                <i class="fas fa-comments w-5"></i> g. Chat y Mensajería
+            </button>
+            <button onclick="showSection('docs')" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-blue-50 transition-colors flex items-center gap-3">
+                <i class="fas fa-file-upload w-5"></i> h. Compartir Documentos
+            </button>
+            <button onclick="showSection('encuestas')" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-blue-50 transition-colors flex items-center gap-3">
+                <i class="fas fa-poll w-5"></i> i. Encuestas
+            </button>
+        </nav>
+
+        <div class="p-4 border-t text-center text-xs text-gray-400">
+            Versión Digital 1.0
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content flex-1 overflow-y-auto p-8 relative" id="mainContainer">
+        
+        <!-- Header/Watermark for print -->
+        <div class="hidden print:block border-b-2 border-blue-800 mb-6 pb-2">
+             <h2 class="text-xl font-bold text-blue-900">Universidad Tecnológica de Altamira</h2>
+             <p class="text-sm text-gray-600">TSU en Nanotecnologia - Manual de Herramienta Digital</p>
+        </div>
+
+        <!-- SECTION: PORTADA -->
+        <div id="portada" class="section-content max-w-3xl mx-auto animate-fade-in">
+            <div class="bg-white p-10 rounded-xl shadow-sm border border-gray-200 text-center">
+                <div class="mb-6">
+                    <!-- Placeholder for University Logo -->
+                    <div class="h-24 w-24 bg-blue-900 rounded-full mx-auto flex items-center justify-center text-white text-4xl font-bold mb-4">
+                        UT
+                    </div>
+                    <h1 class="text-3xl font-bold text-gray-800 uppercase tracking-wide">Universidad Tecnológica de Altamira</h1>
+                    <h2 class="text-xl text-blue-700 font-semibold mt-2">TSU en Nanotecnologia</h2>
+                </div>
+                
+                <div class="my-12 border-t border-b border-gray-100 py-8">
+                    <h3 class="text-2xl font-bold text-gray-900">MANUAL DE USUARIO</h3>
+                    <p class="text-lg text-gray-600 mt-2">Herramienta Digital: ZOOM</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left bg-gray-50 p-6 rounded-lg text-sm">
+                    <div>
+                        <p class="text-gray-500 uppercase text-xs font-bold">Elaboración:</p>
+                        <p class="font-semibold text-gray-800">Aguilar Deantes Jose Carlos(CONSULTOR)</p>
+                        <p class="font-semibold text-gray-800">Bautista Ramirez José Gael(PROGRAMADOR)</p>
+                        <p class="font-semibold text-gray-800">Rodríguez Gámez Luis Angel(PROGRAMADOR)</p>
+                        <p class="font-semibold text-gray-800">Sosa Hernadez Gael Enrique(CONSULTOR)</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 uppercase text-xs font-bold">Edición/Validación:</p>
+                        <p class="font-semibold text-gray-800">ING. DENISSE JUAREZ MEDINA</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 uppercase text-xs font-bold">Revisión:</p>
+                        <p class="font-semibold text-gray-800">Academia de Inf. NAN</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 uppercase text-xs font-bold">Fecha de revisión:</p>
+                        <p class="font-semibold text-gray-800">21/NOV/2024</p>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-right text-xs text-gray-400">
+                    Página: EXC_1 (2/2)
+                </div>
+            </div>
+            
+            <div class="mt-6 bg-blue-50 border border-blue-200 p-4 rounded-lg">
+                <p class="text-blue-800 text-sm">
+                    <i class="fas fa-mouse-pointer mr-2"></i> 
+                    <strong>Instrucciones:</strong> Utilice el menú lateral izquierdo para navegar entre los diferentes temas del manual.
+                </p>
+            </div>
+        </div>
+
+        <!-- SECTION: INTRODUCCION -->
+        <div id="intro" class="section-content hidden max-w-3xl mx-auto animate-fade-in">
+            <h2 class="text-2xl font-bold text-blue-900 mb-6 border-b pb-2">a. Introducción</h2>
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+                <p class="mb-4 text-gray-700 leading-relaxed">
+                    Zoom es una plataforma de videoconferencias basada en la nube que se utiliza para reuniones de video, audio o ambos. Es una herramienta esencial para la educación a distancia y la colaboración profesional en el ámbito de la Química Industrial, permitiendo la conexión sincrónica entre docentes y estudiantes.
+                </p>
+                <h3 class="font-bold text-gray-800 mt-6 mb-2">Funcionalidades principales:</h3>
+                <ul class="list-disc pl-6 space-y-2 text-gray-700">
+                    <li>Videoconferencias HD.</li>
+                    <li>Colaboración en tiempo real (pizarra y compartir pantalla).</li>
+                    <li>Mensajería instantánea segura.</li>
+                </ul>
+                <div class="mt-6 flex justify-center">
+                    <!-- REEMPLAZA LO QUE ESTÁ ENTRE COMILLAS EN src="" CON LA RUTA DE TU IMAGEN -->
+                    <img src="https://assets.zoom.us/preview/meetings/enhanced-multi-share.png" alt="Interfaz principal de Zoom con participantes" class="rounded-lg shadow-md w-full max-w-2xl h-auto border border-gray-200">
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: INSTALACION -->
+        <div id="instalacion" class="section-content hidden max-w-3xl mx-auto animate-fade-in">
+            <h2 class="text-2xl font-bold text-blue-900 mb-6 border-b pb-2">b. Instalación y Configuración</h2>
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+                
+                <div class="step-card">
+                    <h3 class="font-bold text-lg text-blue-800 mb-2">1. Descarga del Software</h3>
+                    <p class="text-gray-700 mb-2">Para obtener la mejor experiencia, se recomienda usar la aplicación de escritorio:</p>
+                    <ol class="list-decimal pl-5 text-gray-700 space-y-1">
+                        <li>Diríjase al sitio web oficial: <a href="https://zoom.us/download" target="_blank" class="text-blue-600 underline">zoom.us/download</a>.</li>
+                        <li>En el "Centro de descargas", localice "Cliente Zoom para reuniones".</li>
+                        <li>Haga clic en el botón azul <strong>Descargar</strong>.</li>
+                    </ol>
+                </div>
+
+                <div class="step-card">
+                    <h3 class="font-bold text-lg text-blue-800 mb-2">2. Instalación</h3>
+                    <ol class="list-decimal pl-5 text-gray-700 space-y-1">
+                        <li>Ubique el archivo descargado (generalmente <code>ZoomInstaller.exe</code> en Windows o <code>Zoom.pkg</code> en Mac).</li>
+                        <li>Haga doble clic para ejecutarlo.</li>
+                        <li>Siga las instrucciones del asistente de instalación hasta finalizar.</li>
+                    </ol>
+                </div>
+
+                <div class="step-card">
+                    <h3 class="font-bold text-lg text-blue-800 mb-2">3. Creación de Cuenta y Configuración</h3>
+                    <ol class="list-decimal pl-5 text-gray-700 space-y-1">
+                        <li>Abra la aplicación Zoom instalada.</li>
+                        <li>Haga clic en <strong>"Ingresar" (Sign In)</strong>.</li>
+                        <li>Seleccione "Registrarse gratuitamente" si no tiene cuenta, o ingrese con su correo institucional.</li>
+                        <li>Una vez dentro, haga clic en el ícono de engranaje <i class="fas fa-cog text-gray-500"></i> (Configuración) en la esquina superior derecha para probar su <strong>Audio</strong> y <strong>Video</strong> antes de su primera clase.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: REUNIONES -->
+        <div id="reuniones" class="section-content hidden max-w-3xl mx-auto animate-fade-in">
+            <h2 class="text-2xl font-bold text-blue-900 mb-6 border-b pb-2">c. Creación de Reuniones</h2>
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+                <p class="mb-4 text-gray-600">Existen dos formas principales de iniciar una sesión:</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Opción A -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <div class="bg-orange-500 text-white p-2 rounded-lg mr-3"><i class="fas fa-video"></i></div>
+                            <h3 class="font-bold text-gray-800">Reunión Instantánea</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Para iniciar inmediatamente.</p>
+                        <ol class="list-decimal pl-4 text-sm text-gray-700 space-y-2">
+                            <li>En la pantalla de inicio, haga clic en el botón naranja <strong>Nueva Reunión</strong>.</li>
+                            <li>La sala se abrirá inmediatamente.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Opción B -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <div class="bg-blue-600 text-white p-2 rounded-lg mr-3"><i class="fas fa-calendar-alt"></i></div>
+                            <h3 class="font-bold text-gray-800">Programar Reunión</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Para clases futuras.</p>
+                        <ol class="list-decimal pl-4 text-sm text-gray-700 space-y-2">
+                            <li>Haga clic en el botón <strong>Agendar</strong>.</li>
+                            <li>Establezca: Tema (ej. "Clase Química Orgánica"), Fecha, Hora y Duración.</li>
+                            <li>Active "Sala de espera" por seguridad.</li>
+                            <li>Haga clic en "Guardar" y copie la invitación para enviarla a los alumnos.</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="mt-6 flex justify-center">
+                    <img src="https://emprendepyme.net/wp-content/uploads/2023/03/agendar-reunion-de-zoom.jpg" 
+                    alt="Formulario de Agendar Reunión" 
+                    class="rounded-lg shadow-md w-full max-w-2xl h-auto border border-gray-200">
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: VIDEO Y AUDIO -->
+        <div id="av" class="section-content hidden max-w-3xl mx-auto animate-fade-in">
+            <h2 class="text-2xl font-bold text-blue-900 mb-6 border-b pb-2">d. Uso de Video y Audio</h2>
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+                
+                <div class="mb-8">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                        <i class="fas fa-microphone-alt mr-2 text-blue-600"></i> Control de Audio
+                    </h3>
+                    <div class="pl-6 border-l-2 border-gray-200">
+                        <p class="mb-2 text-gray-700">La barra de herramientas se encuentra en la parte inferior de la ventana.</p>
+                        <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                            <li><strong>Activar/Desactivar:</strong> Haga clic en el ícono del micrófono (esquina inferior izquierda).
+                                <br><span class="text-sm text-gray-500">Si tiene una línea roja diagonal, está silenciado.</span>
+                            </li>
+                            <li><strong>Seleccionar Dispositivo:</strong> Haga clic en la pequeña flecha (^) junto al micrófono para elegir entre diferentes micrófonos o altavoces conectados.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                        <i class="fas fa-video mr-2 text-blue-600"></i> Control de Video
+                    </h3>
+                    <div class="pl-6 border-l-2 border-gray-200">
+                        <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                            <li><strong>Iniciar/Detener Video:</strong> Haga clic en el ícono de la cámara de video.</li>
+                            <li><strong>Fondo Virtual:</strong> Haga clic en la flecha (^) junto a la cámara y seleccione "Elegir fondo virtual" para difuminar su entorno o poner una imagen institucional de la UT Altamira.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded text-sm text-yellow-800">
+                    <strong>Consejo:</strong> Puede mantener presionada la tecla <code>Espacio</code> en su teclado para activar momentáneamente su micrófono mientras habla (Push-to-talk).
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: GRABAR -->
+        <div id="grabar" class="section-content hidden max-w-3xl mx-auto animate-fade-in">
+            <h2 class="text-2xl font-bold text-blue-900 mb-6 border-b pb-2">e. Grabar Reuniones</h2>
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+                <p class="text-gray-700 mb-4">Grabar las sesiones es útil para alumnos que no pudieron asistir o para repaso.</p>
+                
+                <div class="step-card">
+                    <h3 class="font-bold text-lg text-blue-800 mb-2">Iniciar Grabación</h3>
+                    <ol class="list-decimal pl-5 text-gray-700 space-y-2">
+                        <li>En la barra de controles inferior, localice el botón <span class="zoom-btn btn-gray"><i class="fas fa-circle text-red-500 mr-1"></i> Grabar</span>.</li>
+                        <li>Si es anfitrión, verá dos opciones (dependiendo de su licencia):
+                            <ul class="list-disc pl-5 mt-1 text-sm">
+                                <li><strong>Grabar en esta computadora:</strong> El archivo se guarda en su disco duro (MP4).</li>
+                                <li><strong>Grabar en la nube:</strong> Se guarda en los servidores de Zoom (requiere licencia Pro/Edu).</li>
+                            </ul>
+                        </li>
+                        <li>Al iniciar, aparecerá un indicador "Grabando..." en la esquina superior izquierda.</li>
+                    </ol>
+                </div>
+
+                <div class="step-card">
+                    <h3 class="font-bold text-lg text-blue-800 mb-2">Detener y Guardar</h3>
+                    <ol class="list-decimal pl-5 text-gray-700 space-y-2">
+                        <li>Puede usar los botones de <strong>Pausa</strong> o <strong>Stop</strong> (cuadrado) en la barra de controles.</li>
+                        <li>Al finalizar la reunión ("Finalizar para todos"), Zoom convertirá automáticamente la grabación si eligió "En esta computadora".</li>
+                        <li>Se abrirá una carpeta conteniendo el archivo de video (video_mp4).</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: COMPARTIR PANTALLA -->
+        <div id="pantalla" class="section-content hidden max-w-3xl mx-auto animate-fade-in">
+            <h2 class="text-2xl font-bold text-blue-900 mb-6 border-b pb-2">f. Compartir Pantalla y Contenido</h2>
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+                <div class="flex justify-center mb-6">
+                    <div class="text-center">
+                         <span class="zoom-btn text-green-500 bg-gray-100 border border-gray-300 text-xl px-4 py-2"><i class="fas fa-arrow-up mr-2"></i> Compartir Pantalla</span>
+                         <p class="text-xs text-gray-500 mt-1">Botón central en la barra de Zoom</p>
+                    </div>
+                </div>
+
+                <ol class="list-decimal pl-6 text-gray-700 space-y-4 text-lg">
+                    <li>
+                        <strong>Iniciar uso compartido:</strong>
+                        <p class="text-sm mt-1">Haga clic en el botón verde "Compartir Pantalla" ubicado en el centro de la barra de herramientas.</p>
+                    </li>
+                    <li>
+                        <strong>Seleccionar Ventana:</strong>
+                        <p class="text-sm mt-1">Se abrirá una ventana con opciones. Puede elegir:</p>
+                        <ul class="list-disc pl-5 text-sm mt-1">
+                            <li><strong>Pantalla:</strong> Muestra todo lo que usted ve (útil para cambiar entre apps).</li>
+                            <li><strong>Ventana específica:</strong> (Ej. PowerPoint o PDF). Solo muestra ese programa, protegiendo su privacidad.</li>
+                            <li><strong>Pizarra:</strong> Un espacio en blanco para escribir/dibujar.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Opciones de Audio:</strong>
+                        <p class="text-sm mt-1">Si va a mostrar un video de YouTube, asegúrese de marcar las casillas inferiores: <strong>"Compartir sonido"</strong> y <strong>"Optimizar para clip de video"</strong>.</p>
+                    </li>
+                    <li>
+                        <strong>Finalizar:</strong>
+                        <p class="text-sm mt-1">Haga clic en el botón rojo "Dejar de compartir" en la parte superior de su pantalla.</p>
+                    </li>
+                </ol>
+
+                <div class="mt-6 flex justify-center">
+                    <img src="https://tdx.umn.edu/TDPortal/Images/Viewer?fileName=a0a8521d-c37f-4f27-bf3a-08b3d2034f0a.png" 
+                    alt="Ventana de selección de pantalla Zoom" 
+                    class="rounded-lg shadow-md w-full max-w-2xl h-auto border border-gray-200">
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: CHAT -->
+        <div id="chat" class="section-content hidden max-w-3xl mx-auto animate-fade-in">
+            <h2 class="text-2xl font-bold text-blue-900 mb-6 border-b pb-2">g. Chat y Mensajería</h2>
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-bold text-blue-800 mb-2">Uso del Chat</h3>
+                        <ol class="list-decimal pl-5 text-gray-700 space-y-2">
+                            <li>Haga clic en el ícono <span class="zoom-btn btn-gray"><i class="fas fa-comment-alt mr-1"></i> Chat</span>.</li>
+                            <li>Se abrirá un panel a la derecha.</li>
+                            <li>Escriba su mensaje en el cuadro inferior.</li>
+                            <li><strong>Destinatario:</strong> Use el menú desplegable azul "Enviar a:" para elegir "Todos" o un participante específico (Mensaje Privado).</li>
+                        </ol>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded border text-sm">
+                        <h3 class="font-bold text-gray-800 mb-2">Configuraciones de Chat (Anfitrión)</h3>
+                        <p>Usted puede controlar quién habla con quién haciendo clic en los tres puntos (...) en el panel de chat:</p>
+                        <ul class="list-disc pl-4 mt-2 text-gray-600">
+                            <li>Nadie (chat deshabilitado).</li>
+                            <li>Solo anfitrión.</li>
+                            <li>Todos en público.</li>
+                            <li>Todos en público y en privado.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: DOCUMENTOS -->
+        <div id="docs" class="section-content hidden max-w-3xl mx-auto animate-fade-in">
+            <h2 class="text-2xl font-bold text-blue-900 mb-6 border-b pb-2">h. Compartir Documentos</h2>
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+                <p class="text-gray-700 mb-4">Puede enviar archivos PDF, Word o Excel directamente a través del chat de la reunión para que los alumnos los descarguen.</p>
+                
+                <div class="step-card">
+                    <h3 class="font-bold text-lg text-blue-800 mb-2">Pasos para enviar archivos:</h3>
+                    <ol class="list-decimal pl-5 text-gray-700 space-y-3">
+                        <li>Abra el panel de <strong>Chat</strong>.</li>
+                        <li>Localice el ícono de "Archivo" o "Papel" (File) en la parte inferior del chat.</li>
+                        <li>Seleccione desde dónde cargar el archivo:
+                            <ul class="list-disc pl-5 text-sm mt-1 text-gray-600">
+                                <li><strong>Su ordenador:</strong> Archivos locales.</li>
+                                <li><strong>Google Drive / OneDrive:</strong> Archivos en la nube.</li>
+                            </ul>
+                        </li>
+                        <li>Seleccione el archivo y presione "Abrir".</li>
+                        <li>Aparecerá una barra de progreso y, al finalizar, los alumnos verán un botón de "Descargar" en su chat.</li>
+                    </ol>
+                </div>
+                <p class="text-xs text-gray-500 mt-2">*Nota: Esta función puede estar restringida dependiendo de la configuración de seguridad de la cuenta institucional.</p>
+            </div>
+        </div>
+
+        <!-- SECTION: ENCUESTAS -->
+        <div id="encuestas" class="section-content hidden max-w-3xl mx-auto animate-fade-in">
+            <h2 class="text-2xl font-bold text-blue-900 mb-6 border-b pb-2">i. Encuestas y Cuestionarios</h2>
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+                    <p class="text-sm text-blue-800"><strong>Nota Importante:</strong> La función de Votaciones/Encuestas (Polls) debe estar habilitada previamente en la configuración web de su cuenta Zoom.</p>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="font-bold text-lg text-gray-800">Paso 1: Crear la Encuesta (Antes de la reunión)</h3>
+                        <ol class="list-decimal pl-5 text-gray-700 mt-2">
+                            <li>Vaya al portal web de Zoom y entre a la reunión programada.</li>
+                            <li>Vaya al final de la página de gestión de la reunión a la pestaña <strong>"Votaciones/Cuestionarios"</strong>.</li>
+                            <li>Haga clic en "+ Crear".</li>
+                            <li>Escriba el nombre de la encuesta y las preguntas (Opción múltiple o Respuesta única).</li>
+                            <li>Guarde los cambios.</li>
+                        </ol>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-lg text-gray-800">Paso 2: Lanzar durante la clase</h3>
+                        <ol class="list-decimal pl-5 text-gray-700 mt-2">
+                            <li>En la barra de controles, haga clic en el botón <span class="zoom-btn btn-gray"><i class="fas fa-chart-bar mr-1"></i> Votaciones</span>.</li>
+                            <li>Seleccione la encuesta que creó.</li>
+                            <li>Haga clic en <strong>"Iniciar Votación"</strong>.</li>
+                            <li>Los alumnos verán las preguntas en sus pantallas. Usted verá los resultados en tiempo real.</li>
+                            <li>Al terminar, haga clic en "Finalizar Votación" y luego en "Compartir Resultados" si desea que los alumnos vean las estadísticas.</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="mt-6 flex justify-center">
+                    <img src="https://vti.uchile.cl/wp-content/uploads/2020/12/zoom-meeting-polling-in-zoom.jpg" 
+                    alt="Resultados de votación en Zoom" 
+                    class="rounded-lg shadow-md w-full max-w-2xl h-auto border border-gray-200">
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            // 1. Ocultar todas las secciones
+            const sections = document.querySelectorAll('.section-content');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // 2. Mostrar la sección seleccionada
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.remove('hidden');
+            }
+
+            // 3. Actualizar estado activo en el menú
+            const buttons = document.querySelectorAll('.sidebar-link');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                // Simple check to add styling based on text content mapping or add ID to buttons
+                // For simplicity in this demo, we are just removing active class from all
+                // and creating a visual refresh. In a robust app, map button ID to section ID.
+            });
+            
+            // Highlight the clicked button (this logic assumes the click event passes the button, 
+            // but since we call by ID inside onclick="...", we iterate to find the match or use simple CSS :focus logic)
+            // A simpler visual approach for this demo:
+            event.currentTarget.classList.add('active');
+
+            // 4. Scroll to top of main container
+            document.getElementById('mainContainer').scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
